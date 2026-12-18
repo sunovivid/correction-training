@@ -1,5 +1,25 @@
 'use strict';
 (() => {
+
+  const downloads = document.getElementById('slides');
+  if (downloads) {
+    const openFromLink = () => { downloads.open = location.hash === '#slides'; };
+    openFromLink();
+    window.addEventListener('hashchange', openFromLink);
+    document.addEventListener('click', event => {
+      if (downloads.open && !downloads.contains(event.target)) downloads.open = false;
+    });
+    downloads.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && downloads.open) {
+        downloads.open = false;
+        downloads.querySelector('summary').focus();
+      }
+    });
+    downloads.addEventListener('focusout', event => {
+      if (event.relatedTarget && !downloads.contains(event.relatedTarget)) downloads.open = false;
+    });
+  }
+
   const dialog = document.getElementById('figure-viewer');
   let opener;
   document.querySelectorAll('[data-lightbox]').forEach(link => {

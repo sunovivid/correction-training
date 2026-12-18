@@ -56,3 +56,14 @@ dialog{border:0;border-radius:4px;padding:42px 14px 14px;max-width:min(96vw,1800
 #copy-bibtex{font-size:14px;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 14px}
 #copy-bibtex:hover{background:var(--soft)}
 pre.bibtex{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.slide-downloads{position:relative;margin:0;border:0;padding:0;line-height:1}
+.slide-downloads summary{display:flex;list-style:none}
+.slide-downloads summary::-webkit-details-marker{display:none}
+.slide-downloads .caret{width:14px;height:14px;margin-left:-3px}
+.slide-downloads[open] .caret{transform:rotate(180deg)}
+.slide-options{position:absolute;z-index:10;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:174px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 6px 20px #1423381c}
+.slide-options a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 12px;font-weight:600;border-radius:5px}
+.slide-options a:hover,.slide-options a:focus-visible{background:var(--soft);text-decoration:none}
+.slide-options span{font-size:13px;font-weight:400;color:var(--muted)}
+@media(max-width:850px){.resource-links{position:relative}.slide-downloads{position:static}}
