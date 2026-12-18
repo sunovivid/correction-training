@@ -55,6 +55,24 @@
     }), {threshold: 0.15});
     videos.forEach(video => observer.observe(video));
   }
+  const copy = document.getElementById('copy-bibtex');
+  if (copy && navigator.clipboard) {
+    const bibtex = document.getElementById('bibtex');
+    let reset;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bibtex.textContent);
+        copy.textContent = 'Copied!';
+      } catch {
+        window.getSelection().selectAllChildren(bibtex);
+        copy.textContent = 'Copy manually';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2400);
+    });
+  }
+
   window.projectReady = true;
 })();
 
